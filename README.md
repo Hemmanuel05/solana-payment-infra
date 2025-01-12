@@ -1,7 +1,11 @@
-# solana-payment-infra
+﻿# Solana Payment Infrastructure
 
-A low rust payments project
+Production-minded Solana payment rails.
 
-## Updates
+## Features
+- Payment validation
+- Transaction tracking
+- Modular design
 
-Commit 6
+## Status
+Early development.
