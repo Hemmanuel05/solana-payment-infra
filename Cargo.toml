@@ -1,9 +1,10 @@
-[package]
-name = "solana-payment-infra"
-version = "0.1.0"
-edition = "2021"
+﻿[package]
+name = \"solana-payment-infra\"
+version = \"0.1.0\"
+edition = \"2021\"
 
 [dependencies]
-# Existing dependencies, if any, would be here
-uuid = { version = "1.0", features = ["v4"] }
-chrono = { version = "0.4", features = ["std"] }
+solana-program = \"1.18\"
+solana-sdk = \"1.18\"
+uuid = { version = \"1.0\", features = [\"v4\"] }
+chrono = { version = \"0.4\", features = [\"std\"] }
