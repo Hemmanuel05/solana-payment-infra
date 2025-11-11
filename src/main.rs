@@ -1,25 +1,31 @@
-//! Main application entry point for the Solana Payment Infrastructure example.
-//! 
-//! This module demonstrates how to use the `solana_payment_infra` library 
-//! to process a sample payment. It initializes a payment processor and 
-//! attempts to send a predefined amount to a mock recipient.
+//! Main application entry point for the Solana payment infrastructure example.
+//! Demonstrates how to use the core payment processing logic.
 
-use solana_payment_infra::process_sample_payment;
+use solana_payment_infra::payments::{self, PaymentError}; // Explicitly import the module and error type
 
 fn main() {
     println!("\n--- Solana Payment Infrastructure Example ---");
-    
-    let amount_lamports = 100_000_000; // Example: 0.1 SOL (1 SOL = 1,000,000,000 lamports)
-    let recipient_pubkey = "RecipientPublicKeyExample1234567890ABCDEF";
 
-    println!("Attempting to process a payment...");
-    println!("  Recipient: {}", recipient_pubkey);
-    println!("  Amount   : {} lamports", amount_lamports);
+    let valid_amount = 100_000_000; // Example: 0.1 SOL in lamports
+    let invalid_amount = 0;        // Example: An invalid amount
+    let recipient = "RecipientPublicKeyXYZ1234567890abcdef"; // Placeholder recipient address
 
-    match process_sample_payment(recipient_pubkey, amount_lamports) {
-        Ok(tx_id) => println!("Payment successful! Mock Transaction ID: {}\n", tx_id),
-        Err(e) => eprintln!("Payment failed: {}\n", e),
+    // --- Scenario 1: Process a valid payment ---
+    println!("\n[Scenario 1] Attempting to process a valid payment...");
+    match payments::process_payment(valid_amount, recipient) {
+        Ok(_) => println!("Status: Valid payment processing initiated successfully."),
+        Err(e) => eprintln!("Status: Error processing valid payment: {:?}", e),
     }
 
-    println!("--- Example Finished ---\n");
+    // --- Scenario 2: Process an invalid payment (zero amount) ---
+    println!("\n[Scenario 2] Attempting to process an invalid payment (amount = 0)...");
+    match payments::process_payment(invalid_amount, recipient) {
+        Ok(_) => println!("Status: Invalid payment processed successfully (this should not happen!)."),
+        Err(PaymentError::InvalidAmount) => {
+            println!("Status: Correctly rejected invalid payment due to zero amount.")
+        }
+        Err(e) => eprintln!("Status: Unexpected error processing invalid payment: {:?}", e),
+    }
+
+    println!("\n--- Example Finished ---");
 }
