@@ -1,45 +1,42 @@
-//! Core payment processing logic for the Solana payment infrastructure.
+use crate::PaymentError;
 
-/// Represents potential errors that can occur during payment processing.
-#[derive(Debug, PartialEq, Eq, Clone, Copy)]
-pub enum PaymentError {
-    /// Indicates that the provided payment amount is invalid (e.g., zero).
-    InvalidAmount,
-    // Future errors like `InsufficientFunds`, `TransactionFailed`, etc., can be added here.
+pub struct Payment {
+    pub id: String,
+    pub amount: u64,
+    pub currency: String,
+    pub payer: String,
+    pub payee: String,
 }
 
-/// Processes a payment, ensuring basic validation and returning a result.
-///
-/// In a real application, this function would interact with the Solana blockchain
-/// to construct, sign, and submit a transaction.
-///
-/// # Arguments
-///
-/// * `amount` - The amount of the payment in lamports (smallest unit of SOL).
-/// * `recipient` - A string representing the recipient's public key or address.
-///
-/// # Returns
-///
-/// * `Ok(())` if the payment processing was initiated successfully.
-/// * `Err(PaymentError)` if an error occurred during validation or processing.
-pub fn process_payment(amount: u64, recipient: &str) -> Result<(), PaymentError> {
-    if amount == 0 {
-        eprintln!("Error: Payment amount cannot be zero.");
-        return Err(PaymentError::InvalidAmount);
+impl Payment {
+    pub fn new(id: String, amount: u64, currency: String, payer: String, payee: String) -> Self {
+        Payment {
+            id,
+            amount,
+            currency,
+            payer,
+            payee,
+        }
     }
 
-    // Placeholder for actual Solana transaction logic.
-    // This would involve:
-    // 1. Building a `Transaction` instruction.
-    // 2. Signing the transaction with a sender's keypair.
-    // 3. Submitting the transaction to a Solana RPC node.
-    // 4. Monitoring the transaction status.
-    
-    println!("Initiating payment of {} lamports to recipient: {}\n(Note: This is a simulation, no actual transaction is sent.)",
-        amount,
-        recipient
-    );
+    /// Processes the payment, ensuring the amount is valid.
+    /// Returns `Ok(())` on success, or `Err(PaymentError)` if validation fails.
+    pub fn process(&self) -> Result<(), PaymentError> {
+        // Prevent processing payments with zero amount, which could indicate an error or spam.
+        if self.amount == 0 {
+            return Err(PaymentError::InvalidAmount);
+        }
 
-    // Simulate success for now
-    Ok(())
+        // In a real application, this would involve interaction with external payment services
+        // or blockchain transactions. For now, we simulate the processing.
+        println!(
+            "Processing payment {} for {} {} from {} to {}",
+            self.id,
+            self.amount,
+            self.currency,
+            self.payer,
+            self.payee
+        );
+        Ok(())
+    }
 }
