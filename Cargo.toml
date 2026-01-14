@@ -2,13 +2,8 @@
 name = "solana-payment-infra"
 version = "0.1.0"
 edition = "2021"
-description = "A low-level Rust payments project demonstrating best practices."
-authors = ["Your Name <your.email@example.com>"] # Placeholder
-repository = "https://github.com/your-org/solana-payment-infra" # Placeholder
-license = "MIT OR Apache-2.0" # Common Rust licenses
 
 [dependencies]
-# No external dependencies are strictly needed for this initial commit
-# to demonstrate core concepts and best practices.
-# In a real Solana project, you would typically add:
-# solana-sdk = { version = "~1.18", features = ["full"] }
+# Existing dependencies, if any, would be here
+uuid = { version = "1.0", features = ["v4"] }
+chrono = { version = "0.4", features = ["std"] }

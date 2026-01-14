@@ -1,7 +1,7 @@
+// Existing module declarations and uses
 pub mod payments;
+pub use payments::*;
 
-#[derive(Debug)]
-pub enum PaymentError {
-    InvalidAmount,
-    // Future errors like InsufficientFunds, NetworkError, etc., could be added here
-}
+// New transaction module
+pub mod transactions;
+pub use transactions::*;
