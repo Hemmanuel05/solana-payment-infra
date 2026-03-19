@@ -4,4 +4,4 @@ A low rust payments project
 
 ## Updates
 
-Commit 5
+Commit 6
